@@ -52,6 +52,15 @@ resource "aws_kendra_index" "kendra_indices" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "user_group_resolution_configuration" {
     for_each = each.value.user_group_resolution_configuration != null ? [each.value.user_group_resolution_configuration] : []
     content {

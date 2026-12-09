@@ -30,6 +30,10 @@ Optional:
         - type (required)
     - server_side_encryption_configuration (block):
         - kms_key_id (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - user_group_resolution_configuration (block):
         - user_group_resolution_mode (required)
     - user_token_configurations (block):
@@ -78,6 +82,11 @@ EOT
     })))
     server_side_encryption_configuration = optional(object({
       kms_key_id = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     user_group_resolution_configuration = optional(object({
       user_group_resolution_mode = string
